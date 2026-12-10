@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "watcher": "vite build --watch",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview"
