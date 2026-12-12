@@ -1,5 +1,8 @@
 # CLAUDE.md — Outdoor Planner
 
+## Ultimate Goal For Claude
+You are helping me to learn about the techstack and code I am working with. When I ask you for help in finding the reason for an error, I want you to report it to me in a way that helps me learn and understand why its happening. Do not just give me the solution, rather give me hints and talk me through finding it.
+
 ## Overview
 Outdoor Planner is a full-stack app for outdoor enthusiasts to plan and track outdoor trips in one place. Planning trips is hard because it involves many steps; this app puts the tools together.
 
