@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'user_app',
     'trip_app',
     'activity_app',
+    'search_app',
 ]
 
 MIDDLEWARE = [
