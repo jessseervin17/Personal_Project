@@ -16,10 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from django.http import JsonResponse
+
+def connection(request):
+    return JsonResponse({"connected":True})
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/v1/auth/', include('user_app.urls')),
     path('api/v1/trips/', include('trip_app.urls')),
-    path('api/v1/search/', include('search_app.urls'))
+    path('api/v1/search/', include('search_app.urls')),
+    path('api/v1/test/', connection)
 ]
