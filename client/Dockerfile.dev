@@ -17,4 +17,4 @@ RUN npm run build && cp -r dist/. /usr/share/nginx/html/
 
 EXPOSE 80
 
-CMD ["sh", "-c", "npm run watch & exec nginx -g 'daemon off;'"]
+CMD ["sh", "-c", "npm run watcher & exec nginx -g 'daemon off;'"]
