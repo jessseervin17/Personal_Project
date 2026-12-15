@@ -13,6 +13,7 @@ class Register(APIView):
     authentication_classes=[]
     permission_classes=[AllowAny]
     def post(self, request):
+        print(request.data)
         serializer=AdventurerSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
@@ -30,8 +31,16 @@ class LogIn(APIView):
         email=client_data['email']
         password=client_data['password']
         user=authenticate(email=email, password=password)
+        if not user:
+            return Response(
+                {"detail":"Invalid Credentials!"},
+                status=s.HTTP_401_UNAUTHORIZED
+            )
         login(request, user)
-        Token.objects.get_or_create(user=user)
+        token=Token.objects.get_or_create(user=user)
+        client_data["token"]=request.user.auth_token.key
+        del client_data["password"]
+        # data=AdventurerSerializer(client_data)
         return Response(
             client_data,
             status=s.HTTP_201_CREATED

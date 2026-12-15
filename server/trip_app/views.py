@@ -52,7 +52,8 @@ class ATrip(APIView):
             )
             
     def put(self, request, trip_id):
-        trip=get_object_or_404(Trip, id=trip_id)
+        user_trips=Trip.objects.filter(user=request.user.id)
+        trip=get_object_or_404(user_trips, id=trip_id)
         trip_data=request.data.copy()
         trip_data["user"]=request.user.id
         ser=TripSerializer(trip, data=trip_data, partial=False)
@@ -64,7 +65,8 @@ class ATrip(APIView):
         )
     
     def patch(self, request, trip_id):
-        trip=get_object_or_404(Trip, id=trip_id)
+        user_trips=Trip.objects.filter(user=request.user.id)
+        trip=get_object_or_404(user_trips, id=trip_id)
         trip_data=request.data
         ser=TripSerializer(trip, data=trip_data, partial=True)
         ser.is_valid(raise_exception=True)
@@ -75,7 +77,8 @@ class ATrip(APIView):
         )
     
     def delete(self, request, trip_id):
-        trip=get_object_or_404(Trip, id=trip_id)
+        user_trips=Trip.objects.filter(user=request.user.id)
+        trip=get_object_or_404(user_trips, id=trip_id)
         trip.delete()
         return Response(
             status=s.HTTP_204_NO_CONTENT
