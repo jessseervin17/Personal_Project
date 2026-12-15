@@ -13,6 +13,7 @@ class Register(APIView):
     authentication_classes=[]
     permission_classes=[AllowAny]
     def post(self, request):
+        print(request.data)
         serializer=AdventurerSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         serializer.save()
