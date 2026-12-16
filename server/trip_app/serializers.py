@@ -12,7 +12,8 @@ class TripSerializer(serializers.ModelSerializer):
             "user",
             "name",
             "location",
-            "date",
+            "start_date",
+            "end_date",
             "description",
             "activities"
         ]

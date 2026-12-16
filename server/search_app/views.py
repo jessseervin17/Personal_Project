@@ -32,11 +32,11 @@ class SearchWeather(APIView):
         try:
             data=request.data.copy()
 
-            if not data.get("date2"):
-                data["date2"]=data["date1"]
+            if not data.get("end_date"):
+                data["end_date"]=data["start_date"]
                 # url= f"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/{data["location"]}/{data["date1"]}/?key={os.environ.get("VISUAL-CROSSING-API-KEY")}"
         
-            url = f"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/{data["location"]}/{data["date1"]}/{data["date2"]}/?key={os.environ.get("VISUAL-CROSSING-API-KEY")}"
+            url = f"https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/{data["location"]}/{data["start_date"]}/{data["end_date"]}/?key={os.environ.get("VISUAL-CROSSING-API-KEY")}"
             
             response=requests.get(url)
         

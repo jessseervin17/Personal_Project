@@ -28,7 +28,7 @@ const Arrow = ({ direction }) => (
   </svg>
 );
 
-export default function TripCarousel({ trips = [] }) {
+export default function TripCarousel({ trips }) {
   const perSlide = useCardsPerSlide();
   const slides = [];
   for (let i = 0; i < trips.length; i += perSlide) {

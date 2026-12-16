@@ -61,3 +61,13 @@ export const userLogOut = async () => {
     toast("Something went wrong, logout failed!");
     return null
 }
+
+export const getTrips = async() => {
+    let response = await api.get("trips/")
+    if (response.status===200){
+        let trips = response.data
+        return trips
+    }
+    toast("Something went wrong with loading your trips!")
+    return []
+}

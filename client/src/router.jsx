@@ -8,7 +8,7 @@ import TripCreatePage from './pages/TripCreatePage';
 import TripDetailPage from './pages/TripDetailPage';
 import ActivityCreatePage from './pages/ActivityCreatePage';
 import ActivityUpdatePage from './pages/ActivityUpdatePage';
-import { userConfirmation } from './utilities';
+import { userConfirmation, getTrips } from './utilities';
 
 // const router = createBrowserRouter([
 //     { path: '/', element: <App /> },
@@ -23,7 +23,7 @@ const router = createBrowserRouter([
             // {index: true, element: <App />},
             {path: "/login", element: <LoginPage />},
             {path: "/register", element: <RegisterPage />},
-            {path: "/home", element: <HomePage />},
+            {path: "/home", element: <HomePage />, loader: getTrips},
             {path: "/search", element: <SearchPage />},
             {path: "/trips/new", element: <TripCreatePage />},
             {path: "/trips/:tripId", element: <TripDetailPage />},
