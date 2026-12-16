@@ -3,6 +3,12 @@ import App from './App.jsx';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import HomePage from './pages/HomePage';
+import SearchPage from './pages/SearchPage';
+import TripCreatePage from './pages/TripCreatePage';
+import TripDetailPage from './pages/TripDetailPage';
+import ActivityCreatePage from './pages/ActivityCreatePage';
+import ActivityUpdatePage from './pages/ActivityUpdatePage';
+import { userConfirmation } from './utilities';
 
 // const router = createBrowserRouter([
 //     { path: '/', element: <App /> },
@@ -12,11 +18,17 @@ const router = createBrowserRouter([
     {
         path: "/",
         element: <App />,
+        loader: userConfirmation,
         children: [
             // {index: true, element: <App />},
-            {path: "/home", element: <HomePage />},
             {path: "/login", element: <LoginPage />},
-            {path: "/register", element: <RegisterPage />}
+            {path: "/register", element: <RegisterPage />},
+            {path: "/home", element: <HomePage />},
+            {path: "/search", element: <SearchPage />},
+            {path: "/trips/new", element: <TripCreatePage />},
+            {path: "/trips/:tripId", element: <TripDetailPage />},
+            {path: "/trips/:tripId/activities/new", element: <ActivityCreatePage />},
+            {path: "/trips/:tripId/activities/:activityId", element: <ActivityUpdatePage />},
         ],
     },
 ]);

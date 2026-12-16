@@ -1,52 +1,41 @@
 // import React from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
+import { Link } from 'react-router';
+import '../../App.css';
 // import userAuth from '../../utilities';
 
-
-export default function AuthForm( { ...props } ) {
-    // const handleSubmit=(event, url)=>{
-    //     event.preventDefault()
-    //     console.log(event)
-    //     let email=event.target[0].value
-    //     let password=event.target[1].value
-    //     userAuth(email=email, password=password, url)
-
-
-    // }
-
-    /*
-        Function taking in form event
-        Within said function:
-        - event.preventDefault()
-        - send in url, email, and password to Auth function
-        - eval response and respond appropriately
-
-        Bootstrap form component to take care of business
-        */
+/*
+    Presentational wrapper around the auth form.
+    NOTE: the page submit handlers read event.target[0] (email) and
+    event.target[1] (password), so those two inputs must stay first in the form.
+    Extra props (e.g. onSubmit) are passed straight to the <Form>.
+*/
+export default function AuthForm( { title = 'Login', emailHint = '', switchText = '', switchLinkText = '', switchTo = '/login', passwordAutoComplete = 'current-password', ...props } ) {
   return (
-    <>
-        <div>AuthForm</div>
-        <Form {...props}>
-        <Form.Group className="mb-3" controlId="formBasicEmail">
-            <Form.Label>Email address</Form.Label>
-            <Form.Control type="email" placeholder="Enter email" />
-            <Form.Text className="text-muted">
-            We'll never share your email with anyone else.
-            </Form.Text>
-        </Form.Group>
+    <main className="op-auth">
+        <div className="op-auth__panel">
+            <p className="op-auth__brand">Outdoor Planner</p>
+            <h1 className="op-auth__title">{title}</h1>
+            <Form {...props} className="op-auth__form">
+                <Form.Group className="mb-3" controlId="authEmail">
+                    <Form.Label>Email address</Form.Label>
+                    <Form.Control type="email" placeholder="Enter email" autoComplete="email" required />
+                    {emailHint && <Form.Text className="text-muted">{emailHint}</Form.Text>}
+                </Form.Group>
 
-        <Form.Group className="mb-3" controlId="formBasicPassword">
-            <Form.Label>Password</Form.Label>
-            <Form.Control type="password" placeholder="Password" />
-        </Form.Group>
-        {/* <Form.Group className="mb-3" controlId="formBasicCheckbox">
-            <Form.Check type="checkbox" label="Check me out" />
-        </Form.Group> */}
-        <Button variant="primary" type="submit">
-            Submit
-        </Button>
-        </Form>
-    </>
+                <Form.Group className="mb-4" controlId="authPassword">
+                    <Form.Label>Password</Form.Label>
+                    <Form.Control type="password" placeholder="Enter password" autoComplete={passwordAutoComplete} required />
+                </Form.Group>
+                <Button variant="primary" type="submit" size="lg" className="w-100">
+                    Start your adventure!
+                </Button>
+            </Form>
+            <p className="op-auth__switch">
+                {switchText} <Link to={switchTo}>{switchLinkText}</Link>
+            </p>
+        </div>
+    </main>
   )
 }
