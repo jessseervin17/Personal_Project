@@ -1,8 +1,11 @@
 import axios, { create } from 'axios';
-import { ToastContainer, toast } from 'react-toastify';
-import { useOutletContext } from 'react-router';
+import { toast } from 'react-toastify';
+// import { useNavigate } from 'react-router';
+// import { useNavigate } from './App.jsx';
 
-const {create, setCreate} = useOutletContext();
+// const navigate = useNavigate()
+
+// const {verified, setVerified} = useOutletContext();
 
 export const api = axios.create({
     baseURL: "/api/v1/",
@@ -25,13 +28,36 @@ export const userAuth = async(email, password, url) => {
         password: password
     });
     if (response.status === 201 || response.status === 200){
-        setCreate(true)
+        // setVerified(true)
         let {email, token} = response.data;
         localStorage.setItem("token", token);
         api.defaults.headers.common["Authorization"] = `Token ${token}`;
         return email
     }
-    toast("You're username or password was invalid!")
+    toast("No account with these credentials, try registering!")
     return null;
 }
-<ToastContainer />
+
+export const userConfirmation = async() => {
+    let token = localStorage.getItem("token");
+    if (token){
+        api.defaults.headers.common["Authorization"] = `Token ${token}`;
+        let response = await api.get("auth/me/");
+        if (response.status===200){
+            return response.data.email;
+        }
+        return null;
+    }
+    return null;
+};
+
+export const userLogOut = async () => {
+    let response = await api.post("auth/logout/");
+    if (response.status===204){
+        localStorage.removeItem("token");
+        delete api.defaults.headers.common["Authorization"];
+        return null;
+    }
+    toast("Something went wrong, logout failed!");
+    return null
+}

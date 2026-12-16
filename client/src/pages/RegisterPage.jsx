@@ -7,27 +7,28 @@ import { useOutletContext } from 'react-router';
 
 export default function RegisterPage() {
   const navigate = useNavigate();
-  const {user, setUser, create} = useOutletContext();
+  const {user, setUser, verified, setVerified} = useOutletContext();
 
     const handleSubmit=async(event, url)=>{
             event.preventDefault();
             // console.log(event)
             const email=event.target[0].value;
             const password=event.target[1].value;
-            let response = await userAuth(email, password, url=url);
-            console.log(response);
-            // console.log(Boolean(response))
-            setUser(response);
-            if (create){
-              navigate('/home');
-            }
+            await userAuth(email, password, url=url)
+              .then((response)=>{
+                if (response){
+                  console.log(response);
+                  setVerified(true)
+                  setUser(response)
+                  navigate("/home")
+                }
+              })
     
     
         }
   return (
     <>
-        <div>RegisterPage</div>
-        <AuthForm onSubmit={(event=event, url="auth/register/")=>handleSubmit(event=event, url="auth/register/")}/>
+        <AuthForm title="Register" passwordAutoComplete="new-password" emailHint="We'll never share your email with anyone else." switchText="Already have an account?" switchLinkText="Login here!" switchTo="/login" onSubmit={(event=event, url="auth/register/")=>handleSubmit(event=event, url="auth/register/")}/>
         <ToastContainer />
     </>
   )
