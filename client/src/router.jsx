@@ -18,7 +18,7 @@ const router = createBrowserRouter([
     {
         path: "/",
         element: <App />,
-        loader: await useLoader,
+        loader: useLoader,
         children: [
             // {index: true, element: <App />},
             {path: "/login", element: <LoginPage />},

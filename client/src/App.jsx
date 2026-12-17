@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 // import axios from 'axios'
 import './App.css'
 import { api } from './utilities'
-// import { ToastContainer, toast } from 'react-toastify';
+import { ToastContainer, toast } from 'react-toastify';
 import { Outlet, useLoaderData, useNavigate, useLocation } from 'react-router'
 // import AuthForm from './components/AuthForm';
 import NavBar from './components/NavBar';
@@ -13,6 +13,7 @@ function App() {
   const {userState, tripState} = useLoaderData()
   const [user, setUser] = useState(userState);
   const [trips, setTrips] = useState(tripState);
+  // console.log(tripState, trips)
   const [verified, setVerified] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -30,6 +31,12 @@ function App() {
     }
   }, [location.pathname, user]);
 
+  console.log("App render", location.pathname, trips.length)
+
+  // if (location.pathname === "/home" && trips.length===0){
+  //   toast("Something went wrong with loading your trips!");
+  // };
+
 
 
   let navComp = user ? <NavBar user={user} setUser={setUser}/> : null
@@ -38,6 +45,7 @@ function App() {
     <>
     {navComp}
     <Outlet context={{user, setUser, verified, setVerified, trips, setTrips}}/>
+    <ToastContainer />
     </>
   )
 }

@@ -18,7 +18,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
 
   const handleSubmit = async(event) => {
     event.preventDefault();
-    console.log(event);
+    // console.log(event);
     const name = event.target[1].value;
     const location = event.target[4].value;
     const start_date = event.target[2].value;
@@ -26,7 +26,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
     const description = event.target[5].value;
     await createTrip({ "name": name, "location": location, "start_date": start_date, "end_date": end_date, "description": description})
       .then((newTrip)=>{
-        console.log("HERE!")
+        // console.log("HERE!")
         if(newTrip){
           addTrip(newTrip);
           navigate("/home");

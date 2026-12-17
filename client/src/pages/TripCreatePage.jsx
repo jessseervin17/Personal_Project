@@ -15,7 +15,6 @@ export default function TripCreatePage() {
   return (
     <>
       <TripEditor mode="create" addTrip={addTrip}/>
-      <ToastContainer />
     </>
   )
 }

@@ -18,9 +18,9 @@ export default function HomePage() {
 
   const {trips, setTrips} = useOutletContext()
 
-  useEffect(()=>{
-    console.log(typeof(trips), Array.isArray(trips), trips)
-  }, [])
+  // useEffect(()=>{
+  //   console.log(typeof(trips), Array.isArray(trips), trips)
+  // }, [])
 
   return (
     <main className="op-page op-home">

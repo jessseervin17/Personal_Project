@@ -68,7 +68,6 @@ export const getTrips = async() => {
         let trips = response.data;
         return trips;
     }
-    toast("Something went wrong with loading your trips!");
     return [];
 }
 
