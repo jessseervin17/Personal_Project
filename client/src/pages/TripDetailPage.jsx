@@ -1,6 +1,6 @@
 import { useParams } from 'react-router';
 import TripEditor from '../components/TripEditor';
-import { getTrip } from '../data/mockData';
+// import { getTrip } from '../data/mockData';
 
 export default function TripDetailPage() {
   const { tripId } = useParams();

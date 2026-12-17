@@ -35,6 +35,7 @@ export default function TripCarousel({ trips }) {
     slides.push(trips.slice(i, i + perSlide));
   }
 
+
   return (
     <Carousel
       className="op-carousel"

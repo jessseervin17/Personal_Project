@@ -10,12 +10,14 @@ import NavBar from './components/NavBar';
 function App() {
 
   // const notify = () => toast('WOW so easy!!!');
-
-  const [user, setUser] = useState(useLoaderData());
+  const {userState, tripState} = useLoaderData()
+  const [user, setUser] = useState(userState);
+  const [trips, setTrips] = useState(tripState);
   const [verified, setVerified] = useState(false);
-  const navigate = useNavigate()
-  const location = useLocation()
-  console.log(user, typeof(user))
+  const navigate = useNavigate();
+  const location = useLocation();
+  // console.log(user, typeof(user))
+  // console.log(userLoaderData())
 
   useEffect(()=>{
     let nullUserUrls = ["/login", "/register"];
@@ -35,7 +37,7 @@ function App() {
   return (
     <>
     {navComp}
-    <Outlet context={{user, setUser, verified, setVerified}}/>
+    <Outlet context={{user, setUser, verified, setVerified, trips, setTrips}}/>
     </>
   )
 }

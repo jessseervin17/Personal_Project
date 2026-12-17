@@ -32,9 +32,9 @@ export const userAuth = async(email, password, url) => {
         let {email, token} = response.data;
         localStorage.setItem("token", token);
         api.defaults.headers.common["Authorization"] = `Token ${token}`;
-        return email
+        return email;
     }
-    toast("No account with these credentials, try registering!")
+    toast("No account with these credentials, try registering!");
     return null;
 }
 
@@ -59,15 +59,29 @@ export const userLogOut = async () => {
         return null;
     }
     toast("Something went wrong, logout failed!");
-    return null
+    return null;
 }
 
 export const getTrips = async() => {
     let response = await api.get("trips/")
     if (response.status===200){
-        let trips = response.data
-        return trips
+        let trips = response.data;
+        return trips;
     }
-    toast("Something went wrong with loading your trips!")
-    return []
+    toast("Something went wrong with loading your trips!");
+    return [];
+}
+
+export const createTrip = async (tripObj) => {
+    let response = await api.post("trips/", tripObj);
+    if (response.status === 201){
+        return response.data;
+    }
+    return null
+}
+
+export const useLoader = async () => {
+    let loaderObj = {userState: await userConfirmation(), tripState: await getTrips()};
+    console.log(loaderObj)
+    return loaderObj
 }

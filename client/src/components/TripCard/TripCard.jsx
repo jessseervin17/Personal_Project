@@ -7,7 +7,7 @@ export default function TripCard({ trip }) {
   return (
     <article className="op-trip-card" aria-label={trip.name}>
       <p className="op-trip-card__date">
-        <time dateTime={trip.start_date}>{trip.start_date+ " to " + trip.end_date}</time>
+        <time dateTime={trip.start_date}>{Boolean(trip.end_date) ? trip.start_date+ " to " + trip.end_date : trip.start_date}</time>
           {/* {formatTripDate(trip.start_date, trip.end_date)} */}
       </p>
       <div className="op-trip-card__body">

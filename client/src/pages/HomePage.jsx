@@ -3,8 +3,8 @@ import Button from 'react-bootstrap/Button';
 import { Link } from 'react-router';
 import TripCarousel from '../components/Carousel';
 // import { mockTrips } from '../data/mockData';
-import { useState } from 'react';
-import { useLoaderData } from 'react-router';
+import { useEffect } from 'react';
+import { useOutletContext } from 'react-router';
 import '../App.css';
 
 const SearchIcon = () => (
@@ -16,7 +16,12 @@ const SearchIcon = () => (
 
 export default function HomePage() {
 
-  const [trips, setTrips] = useState(useLoaderData())
+  const {trips, setTrips} = useOutletContext()
+
+  useEffect(()=>{
+    console.log(typeof(trips), Array.isArray(trips), trips)
+  }, [])
+
   return (
     <main className="op-page op-home">
       <header className="op-home__hero">

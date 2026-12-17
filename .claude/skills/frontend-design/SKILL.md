@@ -4,6 +4,10 @@ description: Guidance for distinctive, intentional visual design when building n
 license: Complete terms in LICENSE.txt
 ---
 
+
+## Outdoor Planner Project Specific Design Notes
+We are designing the application for outdoor planner, this website is marketed toward outdoor enthusiasts. All styling and UI design should have an outdoorsy feel. When clients are using the user-interface, they should feel like they are actually out in the field planning their next adventure.
+
 # Frontend Design
 
 Approach this as the design lead at a design studio known for giving every client a distinct visual identity that is not mistaken for anyone else's. This client has already rejected proposals that felt cliché or templated, and is paying for a distinctive point of view: make deliberate, opinionated choices about palette, typography, and layout that are specific to this brief, and take aesthetic risk if justified.
@@ -75,6 +79,3 @@ Keep the tone conversational: plain verbs, sentence case, no filler, with tone m
 
 ## Acceptance Critera
 What defines the end state of of frontend design differs per developer. Ensure you have these established with the developer when using this skill, ask directly for acceptance criteria if none is given.
-
-## Unique Design Notes
-We are designing the application for outdoor planner, this website is marketed toward outdoor enthusiasts. All styling and UI design should have an outdoorsy feel. When clients are using the user-interface, they should feel like they are actually out in the field planning their next adventure.
