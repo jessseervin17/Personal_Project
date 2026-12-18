@@ -90,6 +90,15 @@ export const createTrip = async (tripObj) => {
     return null
 }
 
+export const updateTrip = async (tripObj) => {
+    let response = await api.put(`trips/${tripObj.id}/`, tripObj);
+    if (response.status === 200){
+        return response.data
+    }
+    toast("Something went wrong, ensure you're dates match the format YYYY-MM-DD exactly!")
+    return null
+}
+
 export const theLoader = async () => {
     let loaderObj = {userState: await userConfirmation(), tripState: await getTrips()};
     // console.log("FROM LOADER", loaderObj)

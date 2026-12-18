@@ -21,8 +21,8 @@ export default function TripDetailPage() {
   useEffect(()=>{
     let response= api.get(`trips/${Number(tripId)}/`)
       .then((response)=>{
-        setTrip(response)
-        console.log(response)
+        setTrip(response.data)
+        console.log(response.data)
       })
   }, [tripId])
 
