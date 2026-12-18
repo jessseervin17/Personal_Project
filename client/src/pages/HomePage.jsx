@@ -2,7 +2,9 @@
 import Button from 'react-bootstrap/Button';
 import { Link } from 'react-router';
 import TripCarousel from '../components/Carousel';
-import { mockTrips } from '../data/mockData';
+// import { mockTrips } from '../data/mockData';
+// import { useEffect } from 'react';
+import { useOutletContext } from 'react-router';
 import '../App.css';
 
 const SearchIcon = () => (
@@ -13,6 +15,15 @@ const SearchIcon = () => (
 );
 
 export default function HomePage() {
+
+
+  const { trips } = useOutletContext()
+
+
+  // useEffect(()=>{
+  //   setTrips(tripState)
+  // }, [])
+
   return (
     <main className="op-page op-home">
       <header className="op-home__hero">
@@ -30,8 +41,8 @@ export default function HomePage() {
 
       <section className="op-home__trips" aria-labelledby="my-trips-heading">
         <h2 id="my-trips-heading" className="op-heading op-heading--center">My Trips</h2>
-        {mockTrips.length > 0 ? (
-          <TripCarousel trips={mockTrips} />
+        {trips.length > 0 ? (
+          <TripCarousel trips={trips} />
         ) : (
           <p className="op-empty">No trips yet. Add a trip to start planning.</p>
         )}

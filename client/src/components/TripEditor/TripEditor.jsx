@@ -1,20 +1,77 @@
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
-import { Link } from 'react-router';
-import ActivityList from '../ActivityList';
+import { Link, useNavigate } from 'react-router';
+// import ActivityList from '../ActivityList';
 import PageHeading from '../PageHeading';
 import '../../App.css';
+// import { addTransitionType } from 'react';
+import { useState } from 'react';
+import { toast } from 'react-toastify';
+import { createTrip, updateTrip } from '../../utilities';
 
 const DATE_PATTERN = '\\d{4}-\\d{2}-\\d{2}';
 
 // One layout for the Create Trip and Update Trip wireframes. Presentation only.
-export default function TripEditor({ trip, mode }) {
-  const isCreate = mode === 'create';
+export default function TripEditor({ trip, create, addTrip, updatingTrip }) {
+  const isCreate = create;
   const tripId = isCreate ? 'new' : trip.id;
+  const [nameEdit, setNameEdit] = useState(isCreate ? '' : trip.name)
+  const [sDateEdit, setSDateEdit] = useState(isCreate ? '' : trip.start_date)
+  const [eDateEdit, setEDateEdit] = useState(isCreate ? '' : trip.end_date)
+  const [locationEdit, setLocationEdit] = useState(isCreate ? '' : trip.location)
+  const [descEdit, setDescEdit] = useState(isCreate ? '' : trip.description)
+  const navigate = useNavigate()
+
+  const handleSubmit = async(event) => {
+    event.preventDefault();
+    // console.log(event);
+    const name = document.getElementById("nameField");
+    console.log("NAMEFIELD", name.value);
+    const location = document.getElementById("locationField");
+    const start_date = document.getElementById("startDateField");
+    const end_date = document.getElementById("endDateField");
+    const description = document.getElementById("descriptionField");
+    const formData = {
+      "id": tripId,
+      "name": name.value,
+      "location": location.value,
+      "start_date": start_date.value,
+      "end_date": end_date.value,
+      "description": description.value
+    }
+    if (create){
+      await createTrip(formData)
+        .then((newTrip)=>{
+          // console.log("HERE!")
+          if(newTrip){
+            addTrip(newTrip);
+            navigate("/home");
+          }
+          else{
+            toast("Failed to add trip, ensure trip dates follow the format YYYY-MM-DD exactly.")
+          }
+        })
+    }
+    else{
+      console.log("UPDATING", formData)
+      await updateTrip(formData)
+        .then((updatedTrip)=>{
+          if (updatedTrip){
+            console.log("UPDATE SUCCESSFUL!", updatedTrip)
+            updatingTrip(updatedTrip);
+            navigate("/home");
+          }
+          else{
+            console.log("UPDATE FAILED!", updatedTrip)
+            toast("Something went wrong, ensure you're dates match the format YYYY-MM-DD exactly!")
+          }
+        })
+    }
+  }
 
   return (
     <main className="op-page op-trip">
-      <Form onSubmit={(e) => e.preventDefault()} aria-label={isCreate ? 'Create trip' : 'Update trip'}>
+      <Form onSubmit={(event)=>handleSubmit(event)} aria-label={isCreate ? 'Create trip' : 'Update trip'}>
         <div className="op-trip__options">
           {isCreate ? (
             <Button type="submit" variant="primary">Create Trip</Button>
@@ -45,8 +102,10 @@ export default function TripEditor({ trip, mode }) {
                 <Form.Label>Trip name</Form.Label>
                 <Form.Control
                   type="text"
+                  id="nameField"
                   placeholder="Enter trip name"
-                  defaultValue={isCreate ? '' : trip.name}
+                  value={nameEdit}
+                  onChange={(event)=>setNameEdit(event.target.value)}
                 />
               </Form.Group>
               <div className="op-trip__dates">
@@ -54,22 +113,26 @@ export default function TripEditor({ trip, mode }) {
                   <Form.Label>Start date</Form.Label>
                   <Form.Control
                     type="text"
+                    id="startDateField"
                     inputMode="numeric"
                     placeholder="2027-06-12"
                     pattern={DATE_PATTERN}
                     aria-describedby="trip-date-help"
-                    defaultValue={isCreate ? '' : trip.startDate}
+                    value={sDateEdit}
+                    onChange={(event)=>setSDateEdit(event.target.value)}
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="tripEnd">
                   <Form.Label>End date (optional)</Form.Label>
                   <Form.Control
                     type="text"
+                    id="endDateField"
                     inputMode="numeric"
                     placeholder="2027-06-14"
                     pattern={DATE_PATTERN}
                     aria-describedby="trip-date-help"
-                    defaultValue={isCreate ? '' : trip.endDate}
+                    value={eDateEdit}
+                    onChange={(event)=>setEDateEdit(event.target.value)}
                   />
                 </Form.Group>
               </div>
@@ -80,19 +143,21 @@ export default function TripEditor({ trip, mode }) {
                 <Form.Label>Trip location</Form.Label>
                 <Form.Control
                   type="text"
+                  id="locationField"
                   placeholder="Enter trip location"
-                  defaultValue={isCreate ? '' : trip.location}
+                  value={locationEdit}
+                  onChange={(event)=>setLocationEdit(event.target.value)}
                 />
               </Form.Group>
             </section>
 
             <section className="op-panel" aria-labelledby="trip-activities-heading">
               <h2 id="trip-activities-heading" className="op-panel__title">Trip activities</h2>
-              <ActivityList
-                activities={trip.activities}
+              {/* <ActivityList
+                activities={"activities"}
                 tripId={tripId}
                 emptyText="No activities yet. Add some to plan your days."
-              />
+              /> */}
             </section>
 
             <Button
@@ -109,8 +174,10 @@ export default function TripEditor({ trip, mode }) {
             <Form.Label className="op-panel__title">Trip description</Form.Label>
             <Form.Control
               as="textarea"
+              id="descriptionField"
               placeholder="Enter a trip description"
-              defaultValue={isCreate ? '' : trip.description}
+              value={descEdit}
+              onChange={(event)=>setDescEdit(event.target.value)}
             />
           </Form.Group>
         </div>

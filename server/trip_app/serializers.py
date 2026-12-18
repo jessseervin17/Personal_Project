@@ -12,11 +12,12 @@ class TripSerializer(serializers.ModelSerializer):
             "user",
             "name",
             "location",
-            "date",
+            "start_date",
+            "end_date",
             "description",
             "activities"
         ]
     extra_kwargs={
         "user":{"read_only":True},
-        # "activities":{"read_only":True}
+        "activities":{"read_only":True}
     }

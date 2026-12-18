@@ -17,7 +17,7 @@ export default function RegisterPage() {
             await userAuth(email, password, url=url)
               .then((response)=>{
                 if (response){
-                  console.log(response);
+                  // console.log(response);
                   setVerified(true)
                   setUser(response)
                   navigate("/home")
@@ -29,7 +29,6 @@ export default function RegisterPage() {
   return (
     <>
         <AuthForm title="Register" passwordAutoComplete="new-password" emailHint="We'll never share your email with anyone else." switchText="Already have an account?" switchLinkText="Login here!" switchTo="/login" onSubmit={(event=event, url="auth/register/")=>handleSubmit(event=event, url="auth/register/")}/>
-        <ToastContainer />
     </>
   )
 }

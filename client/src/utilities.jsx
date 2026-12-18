@@ -32,9 +32,9 @@ export const userAuth = async(email, password, url) => {
         let {email, token} = response.data;
         localStorage.setItem("token", token);
         api.defaults.headers.common["Authorization"] = `Token ${token}`;
-        return email
+        return email;
     }
-    toast("No account with these credentials, try registering!")
+    toast("No account with these credentials, try registering!");
     return null;
 }
 
@@ -59,5 +59,47 @@ export const userLogOut = async () => {
         return null;
     }
     toast("Something went wrong, logout failed!");
+    return null;
+}
+
+export const getTrips = async() => {
+    let response = await api.get("trips/")
+    if (response.status===200){
+        let trips = response.data;
+        return trips;
+    }
+    return [];
+}
+
+export const aTrip = async(url) => {
+    let response = await api.get(url);
+    if (response.status===200){
+        return response.data;
+    }
+    else{
+        toast("Failed to pull up trip!");
+        return null;
+    }
+}
+
+export const createTrip = async (tripObj) => {
+    let response = await api.post("trips/", tripObj);
+    if (response.status === 201){
+        return response.data;
+    }
     return null
+}
+
+export const updateTrip = async (tripObj) => {
+    let response = await api.put(`trips/${tripObj.id}/`, tripObj);
+    if (response.status === 200){
+        return response.data
+    }
+    return null
+}
+
+export const theLoader = async () => {
+    let loaderObj = {userState: await userConfirmation(), tripState: await getTrips()};
+    // console.log("FROM LOADER", loaderObj)
+    return loaderObj;
 }

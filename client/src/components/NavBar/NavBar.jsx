@@ -55,7 +55,6 @@ export default function NavBar({ user, setUser }) {
           </Navbar.Collapse>
         </Container>
       </Navbar>
-    <ToastContainer />
     </>
   );
 }
