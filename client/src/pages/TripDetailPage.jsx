@@ -1,12 +1,12 @@
 import { useParams, useOutletContext } from 'react-router';
 import TripEditor from '../components/TripEditor';
 import { useEffect, useState } from 'react';
-import { api } from '../utilities';
+import { api, getTrips } from '../utilities';
 // import { getTrip } from '../data/mockData';
 
 export default function TripDetailPage() {
   const { tripId } = useParams();
-  // const { trips, setTrips } = useOutletContext()
+  const { trips, setTrips } = useOutletContext()
   const [trip, setTrip] = useState({})
 
   // let trip = {
@@ -26,12 +26,14 @@ export default function TripDetailPage() {
       })
   }, [tripId])
 
-  // const updateTrip = () => {
-  //   null
-  // }
+  const updatingTrip = (tripObj) => {
+    setTrip(trips.map((t)=>(
+      t.id === tripObj.id ? tripObj : t
+    )))
+  }
 
   // const removeTrip = (rmTrip) => {
   //   setTrips(trips.filter((trip)=>trip!==rmTrip));
   // }
-  return <TripEditor key={tripId} create={false} trip={trip} />;
+  return <TripEditor key={tripId} create={false} trip={trip} updatingTrip={updatingTrip} />;
 }

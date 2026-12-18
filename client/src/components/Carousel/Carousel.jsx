@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Carousel from 'react-bootstrap/Carousel';
 import TripCard from '../TripCard';
 import '../../App.css';
+// import { useOutletContext } from 'react-router';
 
 // How many trip cards fit on one slide at the current viewport width.
 function useCardsPerSlide() {
@@ -29,6 +30,8 @@ const Arrow = ({ direction }) => (
 );
 
 export default function TripCarousel({ trips }) {
+
+  // const { trips } = useOutletContext()
   const perSlide = useCardsPerSlide();
   const slides = [];
   for (let i = 0; i < trips.length; i += perSlide) {

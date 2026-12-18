@@ -52,25 +52,40 @@ class ATrip(APIView):
             )
             
     def put(self, request, trip_id):
+        # print("HERE!")
         user_trips=Trip.objects.filter(user=request.user.id)
+        # print("NOW HERE!")
         trip=get_object_or_404(user_trips, id=trip_id)
+        # print("OVER HERE!")
         trip_data=request.data.copy()
+        # print("I'M HERE!")
         trip_data["user"]=request.user.id
+        # print("HERE SUCKER!")
         ser=TripSerializer(trip, data=trip_data, partial=False)
+        # print("SERIALIZING")
         ser.is_valid(raise_exception=True)
+        # print("LOOKS VALID")
         ser.save()
+        # print("SAVED AND RETURNING!")
         return Response(
             ser.data,
             status=s.HTTP_200_OK
         )
     
     def patch(self, request, trip_id):
+        print("MADE IT")
         user_trips=Trip.objects.filter(user=request.user.id)
+        print("FOUND TRIP")
         trip=get_object_or_404(user_trips, id=trip_id)
+        print("FOUND TRIP IN OBJECT")
         trip_data=request.data
+        print("GRABBING DATA")
         ser=TripSerializer(trip, data=trip_data, partial=True)
+        print("SERIALIZING")
         ser.is_valid(raise_exception=True)
+        print("VALIDATED")
         ser.save()
+        print("SAVED AND RETURNING")
         return Response(
             ser.data,
             status=s.HTTP_200_OK

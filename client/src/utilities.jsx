@@ -95,7 +95,6 @@ export const updateTrip = async (tripObj) => {
     if (response.status === 200){
         return response.data
     }
-    toast("Something went wrong, ensure you're dates match the format YYYY-MM-DD exactly!")
     return null
 }
 

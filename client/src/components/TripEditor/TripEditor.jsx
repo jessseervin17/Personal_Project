@@ -5,36 +5,68 @@ import { Link, useNavigate } from 'react-router';
 import PageHeading from '../PageHeading';
 import '../../App.css';
 // import { addTransitionType } from 'react';
+import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { createTrip } from '../../utilities';
+import { createTrip, updateTrip } from '../../utilities';
 
 const DATE_PATTERN = '\\d{4}-\\d{2}-\\d{2}';
 
 // One layout for the Create Trip and Update Trip wireframes. Presentation only.
-export default function TripEditor({ trip, create, addTrip }) {
+export default function TripEditor({ trip, create, addTrip, updatingTrip }) {
   const isCreate = create;
   const tripId = isCreate ? 'new' : trip.id;
+  const [nameEdit, setNameEdit] = useState(isCreate ? '' : trip.name)
+  const [sDateEdit, setSDateEdit] = useState(isCreate ? '' : trip.start_date)
+  const [eDateEdit, setEDateEdit] = useState(isCreate ? '' : trip.end_date)
+  const [locationEdit, setLocationEdit] = useState(isCreate ? '' : trip.location)
+  const [descEdit, setDescEdit] = useState(isCreate ? '' : trip.description)
   const navigate = useNavigate()
 
   const handleSubmit = async(event) => {
     event.preventDefault();
     // console.log(event);
-    const name = event.target[1].value;
-    const location = event.target[4].value;
-    const start_date = event.target[2].value;
-    const end_date = event.target[3].value;
-    const description = event.target[5].value;
-    await createTrip({ "name": name, "location": location, "start_date": start_date, "end_date": end_date, "description": description})
-      .then((newTrip)=>{
-        // console.log("HERE!")
-        if(newTrip){
-          addTrip(newTrip);
-          navigate("/home");
-        }
-        else{
-          toast("Failed to add trip, ensure trip dates follow the format YYYY-MM-DD exactly.")
-        }
-      })
+    const name = document.getElementById("nameField");
+    console.log("NAMEFIELD", name.value);
+    const location = document.getElementById("locationField");
+    const start_date = document.getElementById("startDateField");
+    const end_date = document.getElementById("endDateField");
+    const description = document.getElementById("descriptionField");
+    const formData = {
+      "id": tripId,
+      "name": name.value,
+      "location": location.value,
+      "start_date": start_date.value,
+      "end_date": end_date.value,
+      "description": description.value
+    }
+    if (create){
+      await createTrip(formData)
+        .then((newTrip)=>{
+          // console.log("HERE!")
+          if(newTrip){
+            addTrip(newTrip);
+            navigate("/home");
+          }
+          else{
+            toast("Failed to add trip, ensure trip dates follow the format YYYY-MM-DD exactly.")
+          }
+        })
+    }
+    else{
+      console.log("UPDATING", formData)
+      await updateTrip(formData)
+        .then((updatedTrip)=>{
+          if (updatedTrip){
+            console.log("UPDATE SUCCESSFUL!", updatedTrip)
+            updatingTrip(updatedTrip);
+            navigate("/home");
+          }
+          else{
+            console.log("UPDATE FAILED!", updatedTrip)
+            toast("Something went wrong, ensure you're dates match the format YYYY-MM-DD exactly!")
+          }
+        })
+    }
   }
 
   return (
@@ -70,8 +102,10 @@ export default function TripEditor({ trip, create, addTrip }) {
                 <Form.Label>Trip name</Form.Label>
                 <Form.Control
                   type="text"
+                  id="nameField"
                   placeholder="Enter trip name"
-                  defaultValue={isCreate ? '' : trip.name}
+                  value={nameEdit}
+                  onChange={(event)=>setNameEdit(event.target.value)}
                 />
               </Form.Group>
               <div className="op-trip__dates">
@@ -79,22 +113,26 @@ export default function TripEditor({ trip, create, addTrip }) {
                   <Form.Label>Start date</Form.Label>
                   <Form.Control
                     type="text"
+                    id="startDateField"
                     inputMode="numeric"
                     placeholder="2027-06-12"
                     pattern={DATE_PATTERN}
                     aria-describedby="trip-date-help"
-                    defaultValue={isCreate ? '' : trip.start_date}
+                    value={sDateEdit}
+                    onChange={(event)=>setSDateEdit(event.target.value)}
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="tripEnd">
                   <Form.Label>End date (optional)</Form.Label>
                   <Form.Control
                     type="text"
+                    id="endDateField"
                     inputMode="numeric"
                     placeholder="2027-06-14"
                     pattern={DATE_PATTERN}
                     aria-describedby="trip-date-help"
-                    defaultValue={isCreate ? '' : trip.end_date}
+                    value={eDateEdit}
+                    onChange={(event)=>setEDateEdit(event.target.value)}
                   />
                 </Form.Group>
               </div>
@@ -105,8 +143,10 @@ export default function TripEditor({ trip, create, addTrip }) {
                 <Form.Label>Trip location</Form.Label>
                 <Form.Control
                   type="text"
+                  id="locationField"
                   placeholder="Enter trip location"
-                  defaultValue={isCreate ? '' : trip.location}
+                  value={locationEdit}
+                  onChange={(event)=>setLocationEdit(event.target.value)}
                 />
               </Form.Group>
             </section>
@@ -134,8 +174,10 @@ export default function TripEditor({ trip, create, addTrip }) {
             <Form.Label className="op-panel__title">Trip description</Form.Label>
             <Form.Control
               as="textarea"
+              id="descriptionField"
               placeholder="Enter a trip description"
-              defaultValue={isCreate ? '' : trip.description}
+              value={descEdit}
+              onChange={(event)=>setDescEdit(event.target.value)}
             />
           </Form.Group>
         </div>

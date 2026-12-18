@@ -19,5 +19,5 @@ class TripSerializer(serializers.ModelSerializer):
         ]
     extra_kwargs={
         "user":{"read_only":True},
-        # "activities":{"read_only":True}
+        "activities":{"read_only":True}
     }
