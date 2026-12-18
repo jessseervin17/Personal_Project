@@ -1,8 +1,37 @@
-import { useParams } from 'react-router';
+import { useParams, useOutletContext } from 'react-router';
 import TripEditor from '../components/TripEditor';
+import { useEffect, useState } from 'react';
+import { api } from '../utilities';
 // import { getTrip } from '../data/mockData';
 
 export default function TripDetailPage() {
   const { tripId } = useParams();
-  return <TripEditor key={tripId} mode="update" trip={getTrip(tripId)} />;
+  // const { trips, setTrips } = useOutletContext()
+  const [trip, setTrip] = useState({})
+
+  // let trip = {
+  //   "name": "dummy",
+  //   "location": "fake",
+  //   "start_date":"none",
+  //   "end_date": 1,
+  //   "description": "sucks"
+  // }
+
+
+  useEffect(()=>{
+    let response= api.get(`trips/${Number(tripId)}/`)
+      .then((response)=>{
+        setTrip(response)
+        console.log(response)
+      })
+  }, [tripId])
+
+  // const updateTrip = () => {
+  //   null
+  // }
+
+  // const removeTrip = (rmTrip) => {
+  //   setTrips(trips.filter((trip)=>trip!==rmTrip));
+  // }
+  return <TripEditor key={tripId} create={false} trip={trip} />;
 }

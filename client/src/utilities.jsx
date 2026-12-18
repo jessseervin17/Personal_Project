@@ -71,6 +71,17 @@ export const getTrips = async() => {
     return [];
 }
 
+export const aTrip = async(url) => {
+    let response = await api.get(url);
+    if (response.status===200){
+        return response.data;
+    }
+    else{
+        toast("Failed to pull up trip!");
+        return null;
+    }
+}
+
 export const createTrip = async (tripObj) => {
     let response = await api.post("trips/", tripObj);
     if (response.status === 201){
@@ -79,8 +90,8 @@ export const createTrip = async (tripObj) => {
     return null
 }
 
-export const useLoader = async () => {
+export const theLoader = async () => {
     let loaderObj = {userState: await userConfirmation(), tripState: await getTrips()};
-    console.log(loaderObj)
-    return loaderObj
+    // console.log("FROM LOADER", loaderObj)
+    return loaderObj;
 }

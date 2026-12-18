@@ -1,6 +1,5 @@
 // import React from 'react';
 import AuthForm from '../components/AuthForm';
-import { ToastContainer } from 'react-toastify';
 import { userAuth } from '../utilities';
 import { useNavigate } from 'react-router';
 import { useOutletContext } from 'react-router';
@@ -8,7 +7,7 @@ import { useOutletContext } from 'react-router';
 export default function LoginPage() {
 
   const navigate = useNavigate();
-  const {user, setUser, verified, setVerified} = useOutletContext();
+  const { setUser, setVerified } = useOutletContext();
 
     const handleSubmit=async(event, url)=>{
             event.preventDefault();
@@ -22,6 +21,7 @@ export default function LoginPage() {
                   setVerified(true);
                   setUser(response);
                   //need to set trips somewhere in here...possibly
+                  // setTrips(tripState)
                   navigate("/home");
                 }
               })

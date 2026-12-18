@@ -11,8 +11,8 @@ import { createTrip } from '../../utilities';
 const DATE_PATTERN = '\\d{4}-\\d{2}-\\d{2}';
 
 // One layout for the Create Trip and Update Trip wireframes. Presentation only.
-export default function TripEditor({ trip, mode, addTrip }) {
-  const isCreate = mode === 'create';
+export default function TripEditor({ trip, create, addTrip }) {
+  const isCreate = create;
   const tripId = isCreate ? 'new' : trip.id;
   const navigate = useNavigate()
 
@@ -71,7 +71,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
                 <Form.Control
                   type="text"
                   placeholder="Enter trip name"
-                  defaultValue={isCreate ? '' : "name"}
+                  defaultValue={isCreate ? '' : trip.name}
                 />
               </Form.Group>
               <div className="op-trip__dates">
@@ -83,7 +83,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
                     placeholder="2027-06-12"
                     pattern={DATE_PATTERN}
                     aria-describedby="trip-date-help"
-                    defaultValue={isCreate ? '' : "start_date"}
+                    defaultValue={isCreate ? '' : trip.start_date}
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="tripEnd">
@@ -94,7 +94,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
                     placeholder="2027-06-14"
                     pattern={DATE_PATTERN}
                     aria-describedby="trip-date-help"
-                    defaultValue={isCreate ? '' : "end_date"}
+                    defaultValue={isCreate ? '' : trip.end_date}
                   />
                 </Form.Group>
               </div>
@@ -106,7 +106,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
                 <Form.Control
                   type="text"
                   placeholder="Enter trip location"
-                  defaultValue={isCreate ? '' : "location"}
+                  defaultValue={isCreate ? '' : trip.location}
                 />
               </Form.Group>
             </section>
@@ -122,7 +122,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
 
             <Button
               as={Link}
-              // to={`/trips/${tripId}/activities/new`}
+              to={`/trips/${tripId}/activities/new`}
               variant="outline-primary"
               className="op-trip__add"
             >
@@ -135,7 +135,7 @@ export default function TripEditor({ trip, mode, addTrip }) {
             <Form.Control
               as="textarea"
               placeholder="Enter a trip description"
-              defaultValue={isCreate ? '' : "description"}
+              defaultValue={isCreate ? '' : trip.description}
             />
           </Form.Group>
         </div>
