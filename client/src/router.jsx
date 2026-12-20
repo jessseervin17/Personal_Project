@@ -8,6 +8,7 @@ import TripCreatePage from './pages/TripCreatePage';
 import TripDetailPage from './pages/TripDetailPage';
 import ActivityCreatePage from './pages/ActivityCreatePage';
 import ActivityUpdatePage from './pages/ActivityUpdatePage';
+import UpdateInfoPage from './pages/UpdateInfoPage';
 import { theLoader } from './utilities';
 
 // const router = createBrowserRouter([
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
             {path: "/trips/:tripId", element: <TripDetailPage />},
             {path: "/trips/:tripId/activities/new", element: <ActivityCreatePage />},
             {path: "/trips/:tripId/activities/:activityId", element: <ActivityUpdatePage />},
+            {path: "/updateInfo", element: <UpdateInfoPage />},
         ],
     },
 ]);
