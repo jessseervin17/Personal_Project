@@ -12,7 +12,7 @@ import { ToastContainer } from 'react-toastify';
 export default function NavBar({ user, setUser }) {
   const [expanded, setExpanded] = useState(false);
   const close = () => setExpanded(false);
-  // const navigate = useNavigate()
+  const navigate = useNavigate()
 
   // const loggingOut = async()=>{
   //   await userLogOut()
@@ -44,6 +44,7 @@ export default function NavBar({ user, setUser }) {
             </Nav>
             <div className="op-navbar__user">
               <span className="op-navbar__email" title={user}>{user}</span>
+              <button onClick={()=>navigate("/updateInfo")}>Update User Info</button>
               <Button
                 variant="outline-primary"
                 size="sm"

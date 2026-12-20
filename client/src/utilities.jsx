@@ -62,6 +62,14 @@ export const userLogOut = async () => {
     return null;
 }
 
+export const updateUser = async (userObj) => {
+    let response = await api.patch("auth/me/", userObj);
+    if (response.status===200){
+        return response.data;
+    }
+    return null;
+}
+
 export const getTrips = async() => {
     let response = await api.get("trips/")
     if (response.status===200){
