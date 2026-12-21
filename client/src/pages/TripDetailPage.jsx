@@ -1,13 +1,14 @@
-import { useParams, useOutletContext } from 'react-router';
+import { useParams, useOutletContext, useLoaderData } from 'react-router';
 import TripEditor from '../components/TripEditor';
 import { useEffect, useState } from 'react';
-import { api, getTrips } from '../utilities';
+// import { } from '../utilities';
 // import { getTrip } from '../data/mockData';
+import Spinner from 'react-bootstrap/Spinner';
 
 export default function TripDetailPage() {
   const { tripId } = useParams();
   const { trips, setTrips } = useOutletContext()
-  // const [trip, setTrip] = useState()
+  const [trip, setTrip] = useState(useLoaderData())
 
   // let trip = {
   //   "name": "dummy",
@@ -38,8 +39,12 @@ export default function TripDetailPage() {
     )))
   }
 
+  if (!(trip)){
+    return <Spinner animation="border" />
+  }
+
   // const removeTrip = (rmTrip) => {
   //   setTrips(trips.filter((trip)=>trip!==rmTrip));
   // }
-  return <TripEditor key={tripId} create={false} trip={trips.filter((t)=>t.id===Number(tripId))} updatingTrip={updatingTrip} removeTrip={removeTrip}/>;
+  return <TripEditor key={tripId} create={false} trip={trip} updatingTrip={updatingTrip} removeTrip={removeTrip}/>;
 }

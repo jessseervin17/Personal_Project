@@ -61,6 +61,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
             console.log("UPDATE SUCCESSFUL!", updatedTrip)
             updatingTrip(updatedTrip);
             navigate("/home");
+            toast("Successfully updated trip, view it below!")
           }
           else{
             console.log("UPDATE FAILED!", updatedTrip)
