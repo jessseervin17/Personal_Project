@@ -2,11 +2,11 @@ import { useState } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import PageHeading from '../components/PageHeading';
-import {
-  mockPlaceResults,
-  mockSavedPlaces,
-  mockWeatherResults,
-} from '../data/mockData';
+// import {
+//   mockPlaceResults,
+//   mockSavedPlaces,
+//   mockWeatherResults,
+// } from '../data/mockData';
 import '../App.css';
 
 const DATE_PATTERN = '\\d{4}-\\d{2}-\\d{2}';

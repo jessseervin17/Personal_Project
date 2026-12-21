@@ -8,6 +8,9 @@ from rest_framework.permissions import AllowAny
 from activity_app.models import Activity
 from activity_app.serializers import ActivitySerializer
 from django.shortcuts import get_object_or_404
+# from django.utils.decorators import method_decorator
+# from django.views.decorators.cache import cache_page
+from django.core.cache import cache
 
 # Create your views here.
 
@@ -24,9 +27,16 @@ class AllTrips(APIView):
             status=s.HTTP_201_CREATED
         )
         
-    
+    # @method_decorator(cache_page(60*15))
     def get(self, request):
+        if cache.get("trips"):
+            user_trips = cache.get("trips")
+            return Response(
+                user_trips,
+                status=s.HTTP_200_OK
+            )
         trips=Trip.objects.filter(user=request.user.id)
+        cache.set("trips", trips, timeout=300)
         ser=TripSerializer(trips, many=True)
         return Response(
             ser.data,

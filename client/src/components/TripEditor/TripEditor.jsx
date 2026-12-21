@@ -7,15 +7,16 @@ import '../../App.css';
 // import { addTransitionType } from 'react';
 import { useState } from 'react';
 import { toast } from 'react-toastify';
-import { createTrip, updateTrip } from '../../utilities';
+import { createTrip, updateTrip, removeATrip } from '../../utilities';
 
 const DATE_PATTERN = '\\d{4}-\\d{2}-\\d{2}';
 
 // One layout for the Create Trip and Update Trip wireframes. Presentation only.
-export default function TripEditor({ trip, create, addTrip, updatingTrip }) {
+export default function TripEditor({ trip, create, addTrip, updatingTrip, removeTrip }) {
+  // console.log(trip.name)
   const isCreate = create;
   const tripId = isCreate ? 'new' : trip.id;
-  const [nameEdit, setNameEdit] = useState(isCreate ? '' : trip.name)
+  const [nameEdit, setNameEdit] = useState(isCreate!==false ? '' : trip.name)
   const [sDateEdit, setSDateEdit] = useState(isCreate ? '' : trip.start_date)
   const [eDateEdit, setEDateEdit] = useState(isCreate ? '' : trip.end_date)
   const [locationEdit, setLocationEdit] = useState(isCreate ? '' : trip.location)
@@ -69,6 +70,22 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip }) {
     }
   }
 
+  const handleDelete = async (e) => {
+    e.preventDefault();
+    await removeATrip(tripId)
+      .then((response)=>{
+        if (response){
+          console.log("GOT 204, TRIP DELETED")
+          removeTrip(tripId);
+          navigate("/home");
+          toast("Trip successfully deleted!");
+        }
+        else{
+          toast("Failed to delete trip!");
+        }
+      })
+  }
+
   return (
     <main className="op-page op-trip">
       <Form onSubmit={(event)=>handleSubmit(event)} aria-label={isCreate ? 'Create trip' : 'Update trip'}>
@@ -79,7 +96,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip }) {
             <>
               <h2 className="op-trip__options-title">Options</h2>
               <Button type="submit" variant="primary">Update Trip</Button>
-              <Button type="button" variant="outline-danger">Cancel Trip</Button>
+              <Button type="button" onClick={(e)=>handleDelete(e)} variant="outline-danger">Cancel Trip</Button>
               <Form.Check
                 type="checkbox"
                 id="trip-complete"

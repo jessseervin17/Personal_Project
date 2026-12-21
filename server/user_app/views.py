@@ -64,6 +64,16 @@ class Me(APIView):
             ser.data,
             status=s.HTTP_200_OK
         )
+        
+    def put(self, request):
+        client_data = request.data
+        ser = AdventurerSerializer(request.user, data=client_data, partial=False)
+        ser.is_valid(raise_exception=True)
+        ser.save()
+        return Response(
+            ser.data,
+            status=s.HTTP_200_OK
+        )
     
     def patch(self, request):
         ser = AdventurerSerializer(request.user, data=request.data, partial=True)

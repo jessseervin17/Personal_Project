@@ -14,8 +14,7 @@ class AdventurerSerializer(serializers.ModelSerializer):
         ]
         
         extra_kwargs={
-            "token":{"read_only":True},
-            "password":{"write_only":True}
+            "token":{"read_only":True}
         }
         
     def get_token(self, adventurer):

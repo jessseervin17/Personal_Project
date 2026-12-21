@@ -62,8 +62,24 @@ export const userLogOut = async () => {
     return null;
 }
 
-export const updateUser = async (userObj) => {
+export const updateWholeUser = async (userObj) => {
+    let response = await api.put("auth/me/", userObj);
+    if (response.status===200){
+        return response.data;
+    }
+    return null;
+}
+
+export const updatePartialUser = async (userObj) => {
     let response = await api.patch("auth/me/", userObj);
+    if (response.status===200){
+        return response.data;
+    }
+    return null;
+}
+
+export const getUserInfo = async () => {
+    let response = await api.get("auth/me/");
     if (response.status===200){
         return response.data;
     }
@@ -106,8 +122,32 @@ export const updateTrip = async (tripObj) => {
     return null
 }
 
+export const removeATrip = async(id) => {
+    let response = await api.delete(`trips/${id}/`);
+    if (response.status===204){
+        return "SUCCESS";
+    }
+    return null
+}
+
 export const theLoader = async () => {
     let loaderObj = {userState: await userConfirmation(), tripState: await getTrips()};
     // console.log("FROM LOADER", loaderObj)
     return loaderObj;
+}
+
+export const searchPlaces = async(placeDesc) => {
+    let response = await api.post("search/places/");
+    if (response.status===201){
+        return response.data
+    }
+    return null
+}
+
+export const searchWeather = async(zipcode) => {
+    let response = await api.get("search/weather");
+    if (response.status===200){
+        return response.data
+    }
+    return null
 }

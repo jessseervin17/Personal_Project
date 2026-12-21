@@ -157,3 +157,16 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = 'user_app.Adventurer'
+
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": "redis://my-redis:6379/0",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+            "PASSWORD": os.environ.get("REDIS_PASSWORD"),
+            "USERNAME": os.environ.get("REDIS_USERNAME")
+            },
+        "KEY_PREFIX": "outdoor-planner",
+    }
+}

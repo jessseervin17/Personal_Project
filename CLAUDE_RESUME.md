@@ -8,6 +8,6 @@ claude --resume 5e91c419-9042-4235-9803-6e80decd9b68
     "password":"password"
 }
 
-## Claude debugging session...continued:
-claude --resume d9ad8654-9d22-40bd-9c85-43867c23794c
+## Claude figuring out redis session...continued:
+claude --resume a48ad7b0-51b5-4bc0-9540-8b7527f5a3a0
 

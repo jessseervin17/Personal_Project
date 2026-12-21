@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 // import axios from 'axios'
 import './App.css'
-import { api } from './utilities'
+// import { api } from './utilities'
 import { ToastContainer, toast } from 'react-toastify';
 import { Outlet, useLoaderData, useNavigate, useLocation } from 'react-router'
 // import AuthForm from './components/AuthForm';

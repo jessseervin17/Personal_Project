@@ -27,13 +27,19 @@ export default function TripDetailPage() {
   }, [tripId])
 
   const updatingTrip = (tripObj) => {
-    setTrip(trips.map((t)=>(
+    setTrips(trips.map((t)=>(
       t.id === tripObj.id ? tripObj : t
+    )))
+  }
+
+  const removeTrip = (id) => {
+    setTrips(trips.filter((t)=>(
+      t.id !== id
     )))
   }
 
   // const removeTrip = (rmTrip) => {
   //   setTrips(trips.filter((trip)=>trip!==rmTrip));
   // }
-  return <TripEditor key={tripId} create={false} trip={trip} updatingTrip={updatingTrip} />;
+  return <TripEditor key={tripId} create={false} trip={trip} updatingTrip={updatingTrip} removeTrip={removeTrip}/>;
 }
