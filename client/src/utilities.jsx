@@ -1,5 +1,6 @@
 import axios, { create } from 'axios';
 import { toast } from 'react-toastify';
+import Spinner from 'react-bootstrap/Spinner';
 // import { useNavigate } from 'react-router';
 // import { useNavigate } from './App.jsx';
 
@@ -155,4 +156,10 @@ export const searchWeather = async(zipcode) => {
         return response.data
     }
     return null
+}
+
+export const hydrater = () => {
+    return (
+        <Spinner animation="border" />
+    )
 }

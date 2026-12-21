@@ -6,7 +6,6 @@ import { ToastContainer, toast } from 'react-toastify';
 import { Outlet, useLoaderData, useNavigate, useLocation } from 'react-router'
 // import AuthForm from './components/AuthForm';
 import NavBar from './components/NavBar';
-import Spinner from 'react-bootstrap/Spinner';
 
 function App() {
   const { userState, tripState } = useLoaderData();
@@ -36,9 +35,6 @@ function App() {
     setTrips(tripState);
   }, [tripState])
 
-  if (!(trips)){
-    return <Spinner animation="border" />
-  }
 
   // console.log("App render", location.pathname, trips.length)
 

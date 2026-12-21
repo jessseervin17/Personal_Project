@@ -9,7 +9,7 @@ import TripDetailPage from './pages/TripDetailPage';
 import ActivityCreatePage from './pages/ActivityCreatePage';
 import ActivityUpdatePage from './pages/ActivityUpdatePage';
 import UpdateInfoPage from './pages/UpdateInfoPage';
-import { theLoader, getUserInfo, aTrip } from './utilities';
+import { theLoader, aTrip, hydrater } from './utilities';
 
 // const router = createBrowserRouter([
 //     { path: '/', element: <App /> },
@@ -20,6 +20,7 @@ const router = createBrowserRouter([
         path: "/",
         element: <App />,
         loader: theLoader,
+        HydrateFallback: hydrater,
         children: [
             // {index: true, element: <App />},
             {path: "/login", element: <LoginPage />},
