@@ -62,16 +62,19 @@ export const userLogOut = async () => {
     return null;
 }
 
-export const updateWholeUser = async (userObj) => {
-    let response = await api.put("auth/me/", userObj);
-    if (response.status===200){
-        return response.data;
-    }
-    return null;
-}
+// export const updateWholeUser = async (userObj) => {
+//     let response = await api.put("auth/me/", userObj);
+//     if (response.status===200){
+//         console.log("SUCCESS", response)
+//         return response.data;
+//     }
+//     console.log("FAILURE", response)
+//     return null;
+// }
 
 export const updatePartialUser = async (userObj) => {
     let response = await api.patch("auth/me/", userObj);
+    console.log("PARTIAL USER RETURN", response)
     if (response.status===200){
         return response.data;
     }
@@ -95,14 +98,15 @@ export const getTrips = async() => {
     return [];
 }
 
-export const aTrip = async(params) => {
-    console.log(params)
-    let response = await api.get(params.id);
+export const aTrip = async({ params }) => {
+    console.log(params.tripId, typeof(params.tripId))
+    let response = await api.get(`trips/${Number(params.tripId)}/`);
     if (response.status===200){
+        console.log("SUCCESS", response)
         return response.data;
     }
     else{
-        toast("Failed to pull up trip!");
+        console.log("FAIL", response)
         return null;
     }
 }

@@ -48,8 +48,7 @@ services:
       - '6379:6379'
     volumes:
       - redis-data:/data
-    environment:
-      - REDIS_ARGS=--requirepass password --appendonly yes
+    command: "--requirepass $${REDIS_PSWD} --appendonly yes"
     restart: unless-stopped
   
 

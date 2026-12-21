@@ -46,20 +46,21 @@ class AllTrips(APIView):
     
 class ATrip(APIView):
     def get(self, request, trip_id):
+        # have_trip = cache.get(f"trip_{trip_id}")
+        # if have_trip:
+        #     return Response(
+        #         have_trip,
+        #         status=s.HTTP_200_OK
+        #     )
         trip = Trip.objects.filter(user=request.user.id)
-        try:
-            the_trip=trip.get(id=trip_id)
-            print(the_trip, flush=True)
-            ser=TripSerializer(the_trip)
-            return Response(
-                ser.data,
-                status=s.HTTP_200_OK
-            )
-        except:
-            return Response(
-                {"detail":"No object matches the given query."},
-                status=s.HTTP_404_NOT_FOUND
-            )
+        the_trip=get_object_or_404(trip, id=trip_id)
+        # cache.set(f"trip_{trip_id}", the_trip, timeout=300)
+        # print(the_trip, flush=True)
+        ser=TripSerializer(the_trip)
+        return Response(
+            ser.data,
+            status=s.HTTP_200_OK
+        )
             
     def put(self, request, trip_id):
         # print("HERE!")

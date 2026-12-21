@@ -2,19 +2,20 @@
 import { useState, useEffect } from 'react';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
-import { updateWholeUser, updatePartialUser } from '../utilities';
-import { useLoaderData, useOutletContext } from 'react-router';
+import { updatePartialUser } from '../utilities';
+import { useOutletContext } from 'react-router';
+import { toast } from 'react-toastify';
 
 export default function UpdateInfoPage() {
 
-  const userInfo = useLoaderData()
+  // const userInfo = useLoaderData()
   const { user, setUser } = useOutletContext()
-  const [email, setEmail] = useState(userInfo.email)
-  const [pswd, setPswd] = useState(userInfo.password)
+  const [email, setEmail] = useState(user)
+  const [pswd, setPswd] = useState('')
 
-  useEffect(()=>{
-    setUser(email)
-  }, [user])
+  // useEffect(()=>{
+  //   setUser(email)
+  // }, [user])
 
   const handleSubmit = async (e)=>{
     e.preventDefault();
@@ -22,32 +23,39 @@ export default function UpdateInfoPage() {
     let pswdField = document.getElementById("passwordField");
     let email = emailField.value;
     let pswd = pswdField.value;
-    const userObj = {
-      email: email,
-      password: pswd
-    }
-    if (userInfo.email === email && userInfo.password===password){
-      await updateWholeUser(userObj)
-        .then((response)=>{
-          setUser(response.data.email)
-        })
+    let userObj = {}
+    if (pswd===""){
+      userObj={
+        "email": email
+      }
     }
     else{
-      await updatePartialUser(userObj)
-        .then((response)=>{
-          setUser(response.data.email)
-        })
+      userObj = {
+      "email": email,
+      "password": pswd
+      }
     }
+    await updatePartialUser(userObj)
+      .then((response)=>{
+        if (response){
+          console.log("SUCCESSFULLY RETURNED", response.email)
+          setUser(response.email)
+          toast("Info updated successfully!")
+        }
+        else{
+          console.log("FAILED TO RETURN", response)
+          toast("Failed to update user info...")
+        }
+      })
   }
 
   // const {user, setUser} = useOutletContext()
   // const [pswd, setPswd] = useState('')
   return (
     <>
-      <div>UpdateInfoPage</div>
       <Form onSubmit={(e)=>handleSubmit(e)}>
         <Form.Group className="mb-3" controlId="formBasicEmail">
-          <Form.Label>Email</Form.Label>
+          <Form.Label for="emailField">Email</Form.Label>
           <Form.Control type="email" id="emailField" placeholder="Enter email" value={email} onChange={(e)=>setEmail(e.target.value)}/>
           <Form.Text className="text-muted">
           We'll never share your email with anyone else.
@@ -55,7 +63,7 @@ export default function UpdateInfoPage() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicPassword">
-          <Form.Label>Password: Won't display password but submit one to change it to that.</Form.Label>
+          <Form.Label for="passwordField">Password not displayed for security reasons, feel free to submit a new one to update password.</Form.Label>
           <Form.Control type="password" id="passwordField" placeholder="Password not displayed for security, feel free to submit a new one." value={pswd} onChange={(e)=>setPswd(e.target.value)}/>
         </Form.Group>
         <Form.Group className="mb-3" controlId="formBasicCheckbox">

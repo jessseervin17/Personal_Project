@@ -30,7 +30,7 @@ const router = createBrowserRouter([
             {path: "/trips/:tripId", element: <TripDetailPage />, loader: aTrip},
             {path: "/trips/:tripId/activities/new", element: <ActivityCreatePage />},
             {path: "/trips/:tripId/activities/:activityId", element: <ActivityUpdatePage />},
-            {path: "/updateInfo", element: <UpdateInfoPage />, loader: getUserInfo},
+            {path: "/updateInfo", element: <UpdateInfoPage />},
         ],
     },
 ]);
