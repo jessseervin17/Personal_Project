@@ -47,6 +47,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
           if(newTrip){
             addTrip(newTrip);
             navigate("/home");
+            toast("Trip successfully created, view it below!")
           }
           else{
             toast("Failed to add trip, ensure trip dates follow the format YYYY-MM-DD exactly.")
@@ -170,7 +171,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
             </section>
 
             <section className="op-panel" aria-labelledby="trip-activities-heading">
-              <h2 id="trip-activities-heading" className="op-panel__title">Trip activities</h2>
+              <h2 id="trip-activities-heading" className="op-panel__title">Coming Soon: Trip Activities</h2>
               {/* <ActivityList
                 activities={"activities"}
                 tripId={tripId}
@@ -178,14 +179,14 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
               /> */}
             </section>
 
-            <Button
+            {/* <Button
               as={Link}
               to={`/trips/${tripId}/activities/new`}
               variant="outline-primary"
               className="op-trip__add"
             >
               {isCreate ? 'Add Activities' : 'Add and view Activities'}
-            </Button>
+            </Button> */}
           </div>
 
           <Form.Group className="op-panel op-trip__description" controlId="tripDescription">

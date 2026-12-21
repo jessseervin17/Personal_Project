@@ -6,6 +6,8 @@ import { SearchPlaces } from './SearchPlaces';
 import {
   mockSavedPlaces
 } from '../../data/mockData';
+// import SearchWeatherResults from '../SearchWeatherResults';
+// import SearchPlaceResults from '../SearchPlacesResults';
 
 export default function SearchForm({ mode, DATE_PATTERN }) {
   return (
