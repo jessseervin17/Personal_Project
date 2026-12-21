@@ -32,6 +32,20 @@ services:
       - ./nginx/prod.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       - backend
+  
+  redis:
+    env_file:
+      - ./server/.env
+    image: redis:latest
+    container_name: my-redis
+    ports:
+      - '6379:6379'
+    volumes:
+      - redis-data:/data
+    command: "--requirepass $${REDIS_PSWD} --appendonly yes"
+    restart: unless-stopped
 
 volumes:
   outdoor_data:
+  redis-data:
+    driver: local
