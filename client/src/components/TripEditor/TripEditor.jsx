@@ -16,7 +16,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
   // console.log(trip.name)
   const isCreate = create;
   const tripId = isCreate ? 'new' : trip.id;
-  const [nameEdit, setNameEdit] = useState(isCreate!==false ? '' : trip.name)
+  const [nameEdit, setNameEdit] = useState(isCreate ? '' : trip.name)
   const [sDateEdit, setSDateEdit] = useState(isCreate ? '' : trip.start_date)
   const [eDateEdit, setEDateEdit] = useState(isCreate ? '' : trip.end_date)
   const [locationEdit, setLocationEdit] = useState(isCreate ? '' : trip.location)
@@ -116,7 +116,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
             <section className="op-panel" aria-labelledby="trip-info-heading">
               <h2 id="trip-info-heading" className="op-panel__title">Trip info</h2>
               <Form.Group className="mb-3" controlId="tripName">
-                <Form.Label>Trip name</Form.Label>
+                <Form.Label for="nameField">Trip name</Form.Label>
                 <Form.Control
                   type="text"
                   id="nameField"
@@ -127,7 +127,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
               </Form.Group>
               <div className="op-trip__dates">
                 <Form.Group className="mb-3" controlId="tripStart">
-                  <Form.Label>Start date</Form.Label>
+                  <Form.Label for="startDateField">Start date</Form.Label>
                   <Form.Control
                     type="text"
                     id="startDateField"
@@ -140,7 +140,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
                   />
                 </Form.Group>
                 <Form.Group className="mb-3" controlId="tripEnd">
-                  <Form.Label>End date (optional)</Form.Label>
+                  <Form.Label for="endDateField">End date (optional)</Form.Label>
                   <Form.Control
                     type="text"
                     id="endDateField"
@@ -157,7 +157,7 @@ export default function TripEditor({ trip, create, addTrip, updatingTrip, remove
                 Dates use YYYY-MM-DD, like 2027-06-12. Leave the end date empty for a one day trip.
               </Form.Text>
               <Form.Group controlId="tripLocation">
-                <Form.Label>Trip location</Form.Label>
+                <Form.Label for="locationField">Trip location</Form.Label>
                 <Form.Control
                   type="text"
                   id="locationField"

@@ -7,7 +7,7 @@ import { api, getTrips } from '../utilities';
 export default function TripDetailPage() {
   const { tripId } = useParams();
   const { trips, setTrips } = useOutletContext()
-  const [trip, setTrip] = useState({})
+  // const [trip, setTrip] = useState()
 
   // let trip = {
   //   "name": "dummy",
@@ -18,13 +18,13 @@ export default function TripDetailPage() {
   // }
 
 
-  useEffect(()=>{
-    let response= api.get(`trips/${Number(tripId)}/`)
-      .then((response)=>{
-        setTrip(response.data)
-        console.log(response.data)
-      })
-  }, [tripId])
+  // useEffect(()=>{
+  //   let response= api.get(`trips/${Number(tripId)}/`)
+  //     .then((response)=>{
+  //       setTrip(response.data)
+  //       console.log(response.data)
+  //     })
+  // }, [tripId])
 
   const updatingTrip = (tripObj) => {
     setTrips(trips.map((t)=>(
@@ -41,5 +41,5 @@ export default function TripDetailPage() {
   // const removeTrip = (rmTrip) => {
   //   setTrips(trips.filter((trip)=>trip!==rmTrip));
   // }
-  return <TripEditor key={tripId} create={false} trip={trip} updatingTrip={updatingTrip} removeTrip={removeTrip}/>;
+  return <TripEditor key={tripId} create={false} trip={trips.filter((t)=>t.id===Number(tripId))} updatingTrip={updatingTrip} removeTrip={removeTrip}/>;
 }

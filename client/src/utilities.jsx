@@ -95,8 +95,9 @@ export const getTrips = async() => {
     return [];
 }
 
-export const aTrip = async(url) => {
-    let response = await api.get(url);
+export const aTrip = async(params) => {
+    console.log(params)
+    let response = await api.get(params.id);
     if (response.status===200){
         return response.data;
     }

@@ -1,3 +1,6 @@
+## Live Deployment Link
+https://outdoor-planner.duckdns.org
+
 ## Project Description and Purpose
 Outdoor planner is an application for those who love to go outdoors, have can never find the time for planning.
 
