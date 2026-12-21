@@ -21,7 +21,7 @@ Project is run using docker compose:
 For development environment:
   - cd into Personal_Project directory
   - run "docker compose -f compose.dev.yml up --build"
-  - Type in http/https://localhost into your web browser, and see the app running.
+  - Type in https://localhost into your web browser, and see the app running.
 
 ## Environment Variables
 There are some environment variables required for this application to run, you can see the required environment variables in the below template, or in the .env.example in the server directory.
