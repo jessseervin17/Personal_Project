@@ -39,9 +39,9 @@ export default function TripDetailPage() {
     )))
   }
 
-  if (!(trip)){
-    return <Spinner animation="border" />
-  }
+  // if (!(trip)){
+  //   return <Spinner animation="border" />
+  // }
 
   // const removeTrip = (rmTrip) => {
   //   setTrips(trips.filter((trip)=>trip!==rmTrip));

@@ -46,15 +46,18 @@ class AllTrips(APIView):
     
 class ATrip(APIView):
     def get(self, request, trip_id):
-        # have_trip = cache.get(f"trip_{trip_id}")
-        # if have_trip:
-        #     return Response(
-        #         have_trip,
-        #         status=s.HTTP_200_OK
-        #     )
+        have_trip = cache.get(f"trip_{trip_id}")
+        if have_trip:
+            # print("CACHED TRIP", have_trip)
+            ser=TripSerializer(have_trip)
+            # print("SERIALIZED", ser.data)
+            return Response(
+                ser.data,
+                status=s.HTTP_200_OK
+            )
         trip = Trip.objects.filter(user=request.user.id)
         the_trip=get_object_or_404(trip, id=trip_id)
-        # cache.set(f"trip_{trip_id}", the_trip, timeout=300)
+        cache.set(f"trip_{trip_id}", the_trip, timeout=300)
         # print(the_trip, flush=True)
         ser=TripSerializer(the_trip)
         return Response(
