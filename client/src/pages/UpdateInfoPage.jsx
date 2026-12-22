@@ -63,7 +63,7 @@ export default function UpdateInfoPage() {
         </Form.Group>
 
         <Form.Group className="mb-3" controlId="formBasicPassword">
-          <Form.Label for="passwordField">Password not displayed for security reasons, feel free to submit a new one to update password.</Form.Label>
+          <Form.Label for="passwordField">Leave blank to keep current password.</Form.Label>
           <Form.Control type="password" id="passwordField" placeholder="Password not displayed for security, feel free to submit a new one." value={pswd} onChange={(e)=>setPswd(e.target.value)}/>
         </Form.Group>
         <Form.Group className="mb-3" controlId="formBasicCheckbox">
