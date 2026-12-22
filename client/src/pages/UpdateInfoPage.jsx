@@ -44,7 +44,7 @@ export default function UpdateInfoPage() {
         }
         else{
           console.log("FAILED TO RETURN", response)
-          toast("Failed to update user info, ensure email has an @")
+          toast("Update failed, someone may already have this email, try a different one!")
         }
       })
   }
