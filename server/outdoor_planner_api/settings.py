@@ -164,8 +164,7 @@ CACHES = {
         "LOCATION": "redis://my-redis:6379/0",
         "OPTIONS": {
             "CLIENT_CLASS": "django_redis.client.DefaultClient",
-            "PASSWORD": os.environ.get("REDIS_PASSWORD"),
-            "USERNAME": os.environ.get("REDIS_USERNAME")
+            "PASSWORD": os.environ.get("REDIS_PASSWORD")
             },
         "KEY_PREFIX": "outdoor-planner",
     }
