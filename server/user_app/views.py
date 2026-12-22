@@ -76,9 +76,13 @@ class Me(APIView):
         )
     
     def patch(self, request):
+        print("START", request.data)
         ser = AdventurerSerializer(request.user, data=request.data, partial=True)
+        print("SERIALIZED PARTLY")
         ser.is_valid(raise_exception=True)
+        print("VALIDATED")
         ser.save()
+        print("SAVED", ser.data)
         return Response(
             ser.data,
             status=s.HTTP_200_OK
