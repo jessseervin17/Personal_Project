@@ -302,14 +302,14 @@ a { text-underline-offset: 0.18em; }
 }
 .op-home__search svg { flex: none; }
 .op-home__add {
-  --bs-btn-color: #fff;
+  --bs-btn-color: #f1eaea;
   --bs-btn-border-color: #fff;
   --bs-btn-hover-bg: #fff;
   --bs-btn-hover-color: var(--op-spruce);
   --bs-btn-hover-border-color: #fff;
   --bs-btn-active-bg: #e9efeb;
-  --bs-btn-active-color: var(--op-spruce);
-  --bs-btn-active-border-color: #e9efeb;
+  --bs-btn-active-color: #e41717;
+  --bs-btn-active-border-color: #ca1d29;
 }
 .op-home__trips { padding-top: 2.5rem; }
 .op-home__trips .op-heading { margin-bottom: 1.5rem; }

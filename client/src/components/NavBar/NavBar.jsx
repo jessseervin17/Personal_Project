@@ -44,7 +44,7 @@ export default function NavBar({ user, setUser }) {
             </Nav>
             <div className="op-navbar__user">
               <span className="op-navbar__email" title={user}>{user}</span>
-              <button onClick={()=>navigate("/updateInfo")}>Update User Info</button>
+              <Button id="update-user-info" variant="outline-primary" size="sm" onClick={()=>navigate("/updateInfo")}>Update User Info</Button>
               <Button
                 variant="outline-primary"
                 size="sm"
