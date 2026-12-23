@@ -38,4 +38,3 @@ Personal_Project/server/.env.example:
   - VISUAL-CROSSING-API-KEY=''
   - CONTEXT7_SECRET_KEY=''
   - REDIS_PASSWORD = ''
-  - REDIS_USERNAME=''

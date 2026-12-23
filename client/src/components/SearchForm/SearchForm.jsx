@@ -10,9 +10,15 @@ import {
 // import SearchPlaceResults from '../SearchPlacesResults';
 
 export default function SearchForm({ mode, DATE_PATTERN }) {
+  // console.log("FORM", test)
+
+  // const handleSubmit = (e) => {
+
+  // }
+
   return (
     <>
-        <Form className="op-panel" onSubmit={(e) => e.preventDefault()} aria-label="Search options">
+        <Form className="op-panel" onSubmit={(e)=>handleSubmit(e)} aria-label="Search options">
             <section aria-labelledby="saved-places-heading" className="op-saved">
               <h2 id="saved-places-heading" className="op-panel__title">Saved places</h2>
               <ul className="op-saved__list">

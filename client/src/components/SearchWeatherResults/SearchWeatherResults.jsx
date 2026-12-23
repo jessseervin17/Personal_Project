@@ -2,7 +2,9 @@ import {
   mockWeatherResults,
 } from '../../data/mockData';
 
-export default function WeatherResults() {
+export default function WeatherResults({ test, setTest }) {
+  // setTest("WEATHER TEST")
+  // console.log("WEATHER TEST", test)
   return (
     <div className="table-responsive">
       <table className="table op-table align-middle">

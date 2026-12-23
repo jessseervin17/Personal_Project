@@ -69,6 +69,9 @@ const DATE_PATTERN = '\\d{4}-\\d{2}-\\d{2}';
 export default function SearchPage() {
   // UI-only state: which search form is showing.
   const [mode, setMode] = useState('weather');
+  // const [test, setTest] = useState('TEST');
+  const [placeResults, setPlaceResults] = useState(null)
+  const [weatherResults, setWeatherResults] = useState(null)
   console.log(document.getElementById("startDate"))
   return (
     <main className="op-page op-search">
@@ -96,7 +99,7 @@ export default function SearchPage() {
             />
           </div>
 
-          <SearchForm mode={mode} datePattern={DATE_PATTERN}/>
+          <SearchForm mode={mode} datePattern={DATE_PATTERN} />
         </div>
 
         <section className="op-panel op-results" aria-labelledby="results-heading" aria-live="polite">

@@ -27,16 +27,8 @@ class AllTrips(APIView):
             status=s.HTTP_201_CREATED
         )
         
-    # @method_decorator(cache_page(60*15))
     def get(self, request):
-        # if cache.get("trips"):
-        #     user_trips = cache.get("trips")
-        #     return Response(
-        #         user_trips,
-        #         status=s.HTTP_200_OK
-        #     )
         trips=Trip.objects.filter(user=request.user.id)
-        # cache.set("trips", trips, timeout=300)
         ser=TripSerializer(trips, many=True)
         return Response(
             ser.data,
@@ -48,9 +40,7 @@ class ATrip(APIView):
     def get(self, request, trip_id):
         have_trip = cache.get(f"trip_{trip_id}")
         if have_trip:
-            # print("CACHED TRIP", have_trip)
             ser=TripSerializer(have_trip)
-            # print("SERIALIZED", ser.data)
             return Response(
                 ser.data,
                 status=s.HTTP_200_OK
@@ -58,7 +48,6 @@ class ATrip(APIView):
         trip = Trip.objects.filter(user=request.user.id)
         the_trip=get_object_or_404(trip, id=trip_id)
         cache.set(f"trip_{trip_id}", the_trip, timeout=300)
-        # print(the_trip, flush=True)
         ser=TripSerializer(the_trip)
         return Response(
             ser.data,
@@ -66,21 +55,13 @@ class ATrip(APIView):
         )
             
     def put(self, request, trip_id):
-        # print("HERE!")
         user_trips=Trip.objects.filter(user=request.user.id)
-        # print("NOW HERE!")
         trip=get_object_or_404(user_trips, id=trip_id)
-        # print("OVER HERE!")
         trip_data=request.data.copy()
-        # print("I'M HERE!")
         trip_data["user"]=request.user.id
-        # print("HERE SUCKER!")
         ser=TripSerializer(trip, data=trip_data, partial=False)
-        # print("SERIALIZING")
         ser.is_valid(raise_exception=True)
-        # print("LOOKS VALID")
         ser.save()
-        # print("SAVED AND RETURNING!")
         return Response(
             ser.data,
             status=s.HTTP_200_OK
