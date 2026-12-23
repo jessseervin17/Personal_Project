@@ -27,7 +27,7 @@ Server folder:
 - userViews.md
   - explaining each user view and how it releates to user authentication.
 - searchViews.md
-  - 
+  - explaining each server side API endpoint and how what it searches for.
 
 **PLEASE NOTE**
 Activity views were created during first week when building backend, however, they are not hooked because developer got stuck on CRUD for trips in frontend.
