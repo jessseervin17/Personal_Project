@@ -6,6 +6,33 @@ Outdoor planner is an application for those who love to go outdoors, have can ne
 
 With outdoor planner, the goal is to provide easy access to all the planning resources one would need to plan their next outdoor trip. On top of that, they can keep track of their planned trips on the same application where they plan it.
 
+## Documentation
+Per instructor request, documentation has been provided in the following areas.
+
+- client folder:
+  - AuthFlow.md explains code related to user authentication in front end
+  - TripCRUD.md explains code related to user CRUD capabilities on trips.
+- Components:
+  - Each component has an md file explaining each part.
+- Pages:
+  - pages_explained folder contains md files for each page, explaining each part of the page.
+**PLEASE NOTE**
+Developer got stuck on doing CRUD for trips, so activities have not been setup yet.
+
+Search page was put on hold until could figure out https, domain names, and redis configuration.
+
+Server folder:
+- tripViews.md
+  - explaining each trip view and how it relates to user CRUD capabilities on trips
+- userViews.md
+  - explaining each user view and how it releates to user authentication.
+- searchViews.md
+  - 
+
+**PLEASE NOTE**
+Activity views were created during first week when building backend, however, they are not hooked because developer got stuck on CRUD for trips in frontend.
+
+
 ## External API's
 The plan was to use Visual Crossing Weather API to search for weather, and Google Maps Places API to search for places.
 

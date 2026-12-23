@@ -45,7 +45,6 @@ class SearchWeather(APIView):
                 status=s.HTTP_200_OK
             )
         except Exception as e:
-            print(e)
             return Response(
                 {"detail":"error"}
             )
